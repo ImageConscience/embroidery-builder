@@ -29,6 +29,15 @@ url = "https://embuild-app-production.up.railway.app/proxy"
 subpath = "imprint"
 prefix = "apps"
 
+# Required by Shopify for apps that run code on the online store (theme app extension + app proxy pages).
+# https://shopify.dev/docs/apps/build/security/storefront/declare-network-access
+# The builder itself only calls the app proxy (/apps/imprint), which Shopify serves and is not listed.
+# The customer design page (/apps/imprint/design/<token>) can show the mockup or proof image straight from the
+# app server (signed /files/... URL) until the Shopify Files copy is ready, so the app host is declared.
+[network_access]
+allowed_sources = [ "https://embuild-app-production.up.railway.app" ]
+allowed_navigation_hosts = []
+
 [webhooks]
 api_version = "2026-10"
 
